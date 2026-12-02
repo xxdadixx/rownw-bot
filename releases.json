@@ -1,5 +1,26 @@
 [
  {
+  "version": "0.12.0",
+  "date": "2026-12-03",
+  "notes": [
+   "New app icon: a cheeky little winged jelly, on the window, the taskbar, ROW_Bot.exe and the update website.",
+   "About & updates: the (i) button in the header shows the installed version, its release date and notes, earlier versions, whether an update is out (with Check now), and links to the update website and GitHub releases. The notes are the same ones the website shows."
+  ],
+  "page": "https://xxdadixx.github.io/rownw-bot/#v0.12.0",
+  "full": {
+   "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.0/ROW_Bot_v0.12.0.zip",
+   "sha256": "ee341ea56734bbab6c3ce718810aa72929fb54fa8bea5a92c568a9adbed58e68",
+   "size": 170516767
+  },
+  "patch": {
+   "from": "0.11.1",
+   "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.0/ROW_Bot_patch_0.11.1_to_0.12.0.zip",
+   "sha256": "b6b25107f0a54c36c1fc95a5ef74c739cfe09b33e0964351efe4c24758758a10",
+   "size": 9414754
+  },
+  "manifest": "https://xxdadixx.github.io/rownw-bot/releases/0.12.0/manifest.json"
+ },
+ {
   "version": "0.11.1",
   "date": "2026-12-03",
   "notes": [
