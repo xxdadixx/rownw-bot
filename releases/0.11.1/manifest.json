@@ -1,10 +1,10 @@
 {
  "ROW_Bot.exe": {
-  "sha256": "480d909aa529345d0c1891577d55dd9a9e7cf499a623baccc30c2662c6bd32c0",
-  "size": 9330235
+  "sha256": "28ff2ade3b8b34e181af877a80e6e2b373a77c44c1a1a5d78d7fc8dca653f661",
+  "size": 9330186
  },
  "README.txt": {
-  "sha256": "fd0dc41b33c4b1ccbecbaff2835195edb39c09a60bd696a130c20101e8f46449",
+  "sha256": "55a932a5a58125797bd03aa842246c63917b37ad25600b43dc864a1a1d61ad73",
   "size": 1140
  },
  "_internal/_asyncio.pyd": {
@@ -220,7 +220,7 @@
   "size": 22024
  },
  "_internal/base_library.zip": {
-  "sha256": "e4c03bebdfe1ccafd3ca380600e01bca75839876c5cd4ad6e970efe5330aef5f",
+  "sha256": "359ceb9db62e9034b1d9f090b423b148414de8c3829fc5604a6e794e7f9e1d47",
   "size": 1399388
  },
  "_internal/certifi/cacert.pem": {
@@ -1622,50 +1622,6 @@
  "_internal/yaml/_yaml.cp313-win_amd64.pyd": {
   "sha256": "8b387cdcd88719896c4a5957bd51807f30418ddf645bc9ea8ef3a098fc9c0e71",
   "size": 252416
- },
- "assets/regions.yaml": {
-  "sha256": "1b52866acba0f0ecf41af64e9bd30dcc281b1463fb5175481c9ae37ec1c7cdfe",
-  "size": 13749
- },
- "assets/templates/account_overlay_switch_account.png": {
-  "sha256": "29aee49d06b15aa07bedbd5077813e600f7b1fb9d1e61f75c2f6060ff811f148",
-  "size": 11226
- },
- "assets/templates/account_overlay_uid.png": {
-  "sha256": "fe6a0ba726fbf24094145d11321d307e5c6ea3e45187c353e0def10f57161f8c",
-  "size": 33619
- },
- "assets/templates/login_options_dropdown_chevron.png": {
-  "sha256": "2ffe5fef0f2854f48a4322851c0ad50ede1895880e055676d749cd10eb7d3ae2",
-  "size": 388
- },
- "assets/templates/login_options_header.png": {
-  "sha256": "b5540df973656a83294cef56e950f05702818d83aa776be020b09b3783126f01",
-  "size": 18086
- },
- "assets/templates/login_options_log_in.png": {
-  "sha256": "d5f2437605c26912d9ed7dfb18e974bfdb54c4e867c447b909b2a89396a741d8",
-  "size": 4041
- },
- "assets/templates/login_options_password_dots.png": {
-  "sha256": "11109305a1083f7828639e6c290d87cd705f2204c2e4234f76a952a42f9c850d",
-  "size": 1112
- },
- "assets/templates/prompt_return_to_login.png": {
-  "sha256": "5b9ceebf8c577d5a679cfc384c6fe3aef38b448e4c1a53a97e6c46a3765da2a7",
-  "size": 57467
- },
- "assets/templates/settings_return_to_login.png": {
-  "sha256": "c7b8c292063da1dfa1998b2012c01cd7a64e5a241ba1e0138887105676415b19",
-  "size": 14057
- },
- "assets/templates/title_account_icon.png": {
-  "sha256": "dee636ee177c9afb6371322dfbb31ad3db4883d865c30ca3c574d73bcd24dc1d",
-  "size": 10393
- },
- "assets/templates/title_tap_the_screen.png": {
-  "sha256": "f5d990ce2830a3d5007f16c3fab4604303f403864307f12eaa0df374cae832ed",
-  "size": 23493
  },
  "assets/update/apply_update.ps1": {
   "sha256": "60c39b7219bc3a190cb1a854cd6a192bd5247e471ce37f915b8460ead159e2a0",

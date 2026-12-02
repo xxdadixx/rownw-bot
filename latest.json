@@ -1,19 +1,17 @@
 {
  "schema": 1,
- "version": "0.11.0",
+ "version": "0.11.1",
  "date": "2026-12-03",
  "notes": [
-  "Update notices: the app checks the update website every few hours and tells you when a new version is out.",
-  "One-click install: downloads only what changed, waits until no account is running, restarts into the new version and keeps your settings, accounts and logs. A failed update puts the previous version back.",
-  "The header's refresh button checks for updates now and shows the installed version.",
-  "Closing the app also stops the bot's own adb server, so the app folder is never left locked."
+  "The download contains only what the app needs: reference screenshots and developer calibration notes are no longer included, and every new install starts from the default settings.",
+  "Installing this update removes those leftover files from 0.11.0."
  ],
- "page": "https://xxdadixx.github.io/rownw-bot/#v0.11.0",
+ "page": "https://xxdadixx.github.io/rownw-bot/#v0.11.1",
  "full": {
-  "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.11.0/ROW_Bot_v0.11.0.zip",
-  "sha256": "f53e8c89e9492b75981da1cd25d3c95e000d6f376e0303a7e4dbc05c7559c3c0",
-  "size": 170599728
+  "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.11.1/ROW_Bot_v0.11.1.zip",
+  "sha256": "abf624e711face762d771ed886e5dec2a13a4d720fc3e3b579e5836e70d28b71",
+  "size": 170431772
  },
  "patch": null,
- "manifest": "https://xxdadixx.github.io/rownw-bot/releases/0.11.0/manifest.json"
+ "manifest": "https://xxdadixx.github.io/rownw-bot/releases/0.11.1/manifest.json"
 }
