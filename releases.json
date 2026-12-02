@@ -1,5 +1,27 @@
 [
  {
+  "version": "0.12.2",
+  "date": "2026-12-03",
+  "notes": [
+   "A screen capture that stalls (the emulator briefly drops off adb) no longer ends that instance's run: the bot reconnects and tries again, up to 3 times, before giving up.",
+   "Guild Dailies: when the game ignores Go (the Event screen stays open), the bot notices within seconds instead of waiting 3 minutes, checks the field (a death screen there is handled) and taps Go once more.",
+   "Every detected death now keeps a screenshot in the debug folder."
+  ],
+  "page": "https://xxdadixx.github.io/rownw-bot/#v0.12.2",
+  "full": {
+   "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.2/ROW_Bot_v0.12.2.zip",
+   "sha256": "5fde38a163dfe9d15a0e657fd758540095fdc1887c541e4f0c4f9732a2002bac",
+   "size": 170519752
+  },
+  "patch": {
+   "from": "0.12.0",
+   "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.2/ROW_Bot_patch_0.12.0_to_0.12.2.zip",
+   "sha256": "ac36a7e90693c04f9d5c277230673273628021900a0316c55363b631621abed4",
+   "size": 9415281
+  },
+  "manifest": "https://xxdadixx.github.io/rownw-bot/releases/0.12.2/manifest.json"
+ },
+ {
   "version": "0.12.0",
   "date": "2026-12-03",
   "notes": [

@@ -1,22 +1,23 @@
 {
  "schema": 1,
- "version": "0.12.0",
+ "version": "0.12.2",
  "date": "2026-12-03",
  "notes": [
-  "New app icon: a cheeky little winged jelly, on the window, the taskbar, ROW_Bot.exe and the update website.",
-  "About & updates: the (i) button in the header shows the installed version, its release date and notes, earlier versions, whether an update is out (with Check now), and links to the update website and GitHub releases. The notes are the same ones the website shows."
+  "A screen capture that stalls (the emulator briefly drops off adb) no longer ends that instance's run: the bot reconnects and tries again, up to 3 times, before giving up.",
+  "Guild Dailies: when the game ignores Go (the Event screen stays open), the bot notices within seconds instead of waiting 3 minutes, checks the field (a death screen there is handled) and taps Go once more.",
+  "Every detected death now keeps a screenshot in the debug folder."
  ],
- "page": "https://xxdadixx.github.io/rownw-bot/#v0.12.0",
+ "page": "https://xxdadixx.github.io/rownw-bot/#v0.12.2",
  "full": {
-  "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.0/ROW_Bot_v0.12.0.zip",
-  "sha256": "ee341ea56734bbab6c3ce718810aa72929fb54fa8bea5a92c568a9adbed58e68",
-  "size": 170516767
+  "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.2/ROW_Bot_v0.12.2.zip",
+  "sha256": "5fde38a163dfe9d15a0e657fd758540095fdc1887c541e4f0c4f9732a2002bac",
+  "size": 170519752
  },
  "patch": {
-  "from": "0.11.1",
-  "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.0/ROW_Bot_patch_0.11.1_to_0.12.0.zip",
-  "sha256": "b6b25107f0a54c36c1fc95a5ef74c739cfe09b33e0964351efe4c24758758a10",
-  "size": 9414754
+  "from": "0.12.0",
+  "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.2/ROW_Bot_patch_0.12.0_to_0.12.2.zip",
+  "sha256": "ac36a7e90693c04f9d5c277230673273628021900a0316c55363b631621abed4",
+  "size": 9415281
  },
- "manifest": "https://xxdadixx.github.io/rownw-bot/releases/0.12.0/manifest.json"
+ "manifest": "https://xxdadixx.github.io/rownw-bot/releases/0.12.2/manifest.json"
 }
