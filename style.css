@@ -71,6 +71,8 @@ details code { display: block; margin-top: 6px; text-align: left; }
 .release ul { margin: 10px 0; padding-left: 20px; }
 .badge { font-size: 11px; font-weight: 700; color: var(--green); background: rgba(52,211,153,.12);
          border: 1px solid rgba(52,211,153,.35); border-radius: 999px; padding: 1px 8px; }
+.badge.beta { color: #f59e0b; background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.4); }
+.badge + .badge { margin-left: 6px; }
 .dls { display: flex; flex-wrap: wrap; gap: 8px; }
 .dl { font-size: 13px; padding: 6px 12px; border-radius: 10px; border: 1px solid rgba(124,140,255,.35);
       background: rgba(124,140,255,.10); color: var(--text); }
@@ -113,6 +115,8 @@ details code { display: block; margin-top: 6px; text-align: left; }
 .fb-note { border-left: 3px solid var(--cyan); padding-left: 10px; margin: 0; }
 .fb-send { justify-self: start; font: inherit; font-weight: 700; font-size: 14px; color: #fff; cursor: pointer; border: 0;
   padding: 10px 22px; border-radius: 12px; background: linear-gradient(90deg, var(--accent), var(--violet)); }
+.fb-form .cf-turnstile { margin: 2px 0; }
+.fb-send:disabled { opacity: .6; cursor: progress; }
 .fb-send:hover { filter: brightness(1.08); }
 .fb-panel .fb-status { margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--text);
   background: rgba(52,211,153,.10); border: 1px solid rgba(52,211,153,.3); }
