@@ -121,6 +121,31 @@ details code { display: block; margin-top: 6px; text-align: left; }
 .fb-panel .fb-status { margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--text);
   background: rgba(52,211,153,.10); border: 1px solid rgba(52,211,153,.3); }
 .fb-panel .fb-status.warn { background: rgba(167,139,250,.10); border-color: rgba(167,139,250,.35); }
+.fb-upload { display: grid; gap: 10px; margin: 14px 0 8px; max-width: 640px; }
+.fb-upload h3 { margin: 0; }
+.fb-upload p { margin: 0; }
+.fb-upload label { font-size: 13.5px; font-weight: 600; }
+.fb-upload input[type=file] { font: inherit; font-size: 14px; color: var(--text); background: rgba(255,255,255,.04);
+  border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; width: 100%; }
+.fb-upload input[type=file]:focus-visible, .fb-up-send:focus-visible, .fb-up-cancel:focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 2px; }
+.fb-up-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.fb-up-send, .fb-up-cancel { font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; padding: 10px 22px;
+  border-radius: 12px; }
+.fb-up-send { color: #fff; border: 0; background: linear-gradient(90deg, var(--accent), var(--violet)); }
+.fb-up-cancel { color: var(--text); background: transparent; border: 1px solid var(--line); }
+.fb-up-send:disabled { opacity: .6; cursor: progress; }
+.fb-up-send:hover, .fb-up-cancel:hover { filter: brightness(1.08); }
+.fb-up-bar { width: 100%; height: 10px; border: 0; border-radius: 6px; overflow: hidden; background: rgba(255,255,255,.08);
+  accent-color: var(--accent); appearance: none; }
+.fb-up-bar::-webkit-progress-bar { background: rgba(255,255,255,.08); }
+.fb-up-bar::-webkit-progress-value { background: linear-gradient(90deg, var(--accent), var(--violet)); border-radius: 6px; }
+.fb-up-bar::-moz-progress-bar { background: linear-gradient(90deg, var(--accent), var(--violet)); border-radius: 6px; }
+.fb-panel .fb-up-status { padding: 10px 12px; border-radius: 10px; color: var(--text);
+  background: rgba(52,211,153,.10); border: 1px solid rgba(52,211,153,.3); }
+.fb-panel .fb-up-status.warn { background: rgba(167,139,250,.10); border-color: rgba(167,139,250,.35); }
+.fb-panel .fb-up-status:empty { padding: 0; border: 0; background: none; }   /* live region stays in the a11y tree */
+.fb-upload[hidden], .fb-upload [hidden] { display: none !important; }       /* [hidden] must beat the display rules above */
 
 footer { color: var(--dim); font-size: 13px; padding-bottom: 40px; border-top: 1px solid var(--line); padding-top: 18px; }
 

@@ -110,11 +110,33 @@
       <p class="fb-hint" id="fb-ver-hint-en">Under the (i) button at the top right of the app.</p>
       <p class="fb-err" id="fb-err-version-en"></p>
     </div>
-    <p class="fb-note">Reporting a bug? After sending, export your logs from <b>Activity log</b> → <b>Export</b> and DM the zip to <b>sandy7273</b> (<a href="#fb-steps-en">step by step</a>). Your Discord webhook link, passwords and tokens are removed automatically, but character names and game screenshots can still be in it: send it by DM only, never on the issue.</p>
+    <p class="fb-note">Reporting a bug? After sending, export your logs from <b>Activity log</b> → <b>Export</b> (<a href="#fb-steps-en">step by step</a>) and upload the zip right here: a box appears under the form. Only the developer can open it, and it is deleted after 30 days. Prefer not to upload? DM the zip to <b>sandy7273</b> instead. Your Discord webhook link, passwords and tokens are removed automatically, but character names and game screenshots can still be in it: upload it here or send it by DM only, never on the issue.</p>
     <div class="cf-turnstile" data-sitekey="0x4AAAAAAGgFAY3nPN83odta"></div>
     <button class="fb-send" type="submit">Send</button>
     <p class="fb-status" id="fb-status-en" role="status" aria-live="polite"></p>
   </form>
+  <div class="fb-upload" id="fb-upload-en" hidden
+       data-up-uploading="Uploading…"
+       data-up-of="of"
+       data-up-done="Logs received. Thank you!"
+       data-up-too-big="That zip is over 300 MB. DM it to sandy7273 on Discord instead."
+       data-up-not-zip="Pick the .zip file the app exported (ROW_Bot_logs_….zip)."
+       data-up-empty="That file is empty. Export the logs again and pick the new zip."
+       data-up-expired="This upload chance has expired. DM the zip to sandy7273 with your issue number instead."
+       data-up-full="Log storage is full right now. DM the zip to sandy7273 with your issue number instead."
+       data-up-failed="The upload did not finish. Try again, or DM the zip to sandy7273 with your issue number."
+       data-up-cancelled="Upload cancelled.">
+    <h3>Upload your logs (optional)</h3>
+    <p class="fb-hint">Only the developer can open it. It is deleted after 30 days. It contains your character names and game screenshots, so upload it here or send it by DM, never on the issue.</p>
+    <label for="fb-file-en">Logs zip (ROW_Bot_logs_….zip)</label>
+    <input type="file" id="fb-file-en" accept=".zip,application/zip">
+    <div class="fb-up-row">
+      <button type="button" class="fb-up-send">Upload</button>
+      <button type="button" class="fb-up-cancel" hidden>Cancel</button>
+    </div>
+    <progress class="fb-up-bar" max="100" hidden></progress>
+    <p class="fb-up-status" role="status" aria-live="polite" tabindex="-1"></p>
+  </div>
   <p>Sending files a public issue on our GitHub for you; no account needed. Questions and feature requests stop here. Prefer GitHub's own form? <a class="dl" href="https://github.com/xxdadixx/rownw-bot/issues/new?title=Bug%3A+&amp;body=Version+%28the+%28i%29+button+at+the+top+right+of+the+app%29%3A%0A%0AWhat+happened%3A%0A%0AWhat+you+expected%3A%0A%0ASteps+to+make+it+happen%3A%0A%0ALogs+sent+on+Discord%3A+yes+%2F+no%0A">New issue</a> · <a href="https://github.com/xxdadixx/rownw-bot/issues">See open issues</a>.</p>
 
   <h3>2. Send your logs (bugs only), step by step</h3>
@@ -123,7 +145,7 @@
     <li>Asked for more detail, or the game just updated? Switch on <b>Debug screenshots</b> at the top of that page, then run the bot until the problem happens again.</li>
     <li>Press <b>Export</b> at the top of the <b>Activity log</b> page. When an error notice is showing, its <b>Export logs…</b> button does the same.</li>
     <li>Pick a folder and press Save. The file is named <code>ROW_Bot_logs_&lt;date&gt;_&lt;time&gt;.zip</code>.</li>
-    <li>On Discord, add <b class="fb-contact">sandy7273</b> as a friend (Discord often blocks messages from strangers), then send the zip in a direct message with your issue number. Discord says the file is too big? Upload the zip to Google Drive or OneDrive, make a share link and send the link in the direct message instead.</li>
+    <li>Upload the zip: after you send your report, pick it in the <b>Upload your logs</b> box under the form. Or, on Discord, add <b class="fb-contact">sandy7273</b> as a friend (Discord often blocks messages from strangers), then send the zip in a direct message with your issue number. Discord says the file is too big? Upload the zip to Google Drive or OneDrive, make a share link and send the link in the direct message instead.</li>
   </ol>
 
   <h3>What is in the zip</h3>
@@ -195,11 +217,33 @@
       <p class="fb-hint" id="fb-ver-hint-th">ดูได้จากปุ่ม (i) ที่มุมขวาบนของแอป</p>
       <p class="fb-err" id="fb-err-version-th"></p>
     </div>
-    <p class="fb-note">ถ้าเป็นบั๊ก หลังส่งแล้วให้ส่งออกไฟล์บันทึกจาก <b>บันทึกการทำงาน</b> → <b>ส่งออก</b> แล้วส่ง zip ทางข้อความส่วนตัวไปที่ <b>sandy7273</b> (<a href="#fb-steps-th">ดูทีละขั้นตอน</a>) แอปลบลิงก์ Discord webhook รหัสผ่าน และโทเคนออกให้อัตโนมัติ แต่ในไฟล์ยังอาจมีชื่อตัวละครและภาพหน้าจอเกม จึงต้องส่งทางข้อความส่วนตัวเท่านั้น ห้ามแนบใน issue</p>
+    <p class="fb-note">ถ้าเป็นบั๊ก หลังส่งแล้วให้ส่งออกไฟล์บันทึกจาก <b>บันทึกการทำงาน</b> → <b>ส่งออก</b> (<a href="#fb-steps-th">ดูทีละขั้นตอน</a>) แล้วอัปโหลดไฟล์ zip ที่นี่ได้เลย จะมีกล่องอัปโหลดขึ้นใต้แบบฟอร์ม เฉพาะผู้พัฒนาเท่านั้นที่เปิดไฟล์ได้ และไฟล์จะถูกลบหลังจาก 30 วัน ไม่อยากอัปโหลด? ส่ง zip ทางข้อความส่วนตัวไปที่ <b>sandy7273</b> แทนได้ แอปลบลิงก์ Discord webhook รหัสผ่าน และโทเคนออกให้อัตโนมัติ แต่ในไฟล์ยังอาจมีชื่อตัวละครและภาพหน้าจอเกม จึงให้อัปโหลดที่นี่หรือส่งทางข้อความส่วนตัวเท่านั้น ห้ามแนบใน issue</p>
     <div class="cf-turnstile" data-sitekey="0x4AAAAAAGgFAY3nPN83odta"></div>
     <button class="fb-send" type="submit">ส่ง</button>
     <p class="fb-status" id="fb-status-th" role="status" aria-live="polite"></p>
   </form>
+  <div class="fb-upload" id="fb-upload-th" hidden
+       data-up-uploading="กำลังอัปโหลด…"
+       data-up-of="จาก"
+       data-up-done="ได้รับไฟล์บันทึกแล้ว ขอบคุณ"
+       data-up-too-big="ไฟล์ zip นี้ใหญ่เกิน 300 MB ให้ส่งทางข้อความส่วนตัวใน Discord ไปที่ sandy7273 แทน"
+       data-up-not-zip="เลือกไฟล์ .zip ที่แอปส่งออกมา (ROW_Bot_logs_….zip)"
+       data-up-empty="ไฟล์นี้ว่างเปล่า ให้ส่งออกไฟล์บันทึกใหม่ แล้วเลือกไฟล์ zip ใหม่"
+       data-up-expired="สิทธิ์อัปโหลดนี้หมดอายุแล้ว ให้ส่ง zip ทางข้อความส่วนตัวไปที่ sandy7273 พร้อมเลข issue ของคุณแทน"
+       data-up-full="ตอนนี้พื้นที่เก็บไฟล์บันทึกเต็ม ให้ส่ง zip ทางข้อความส่วนตัวไปที่ sandy7273 พร้อมเลข issue ของคุณแทน"
+       data-up-failed="อัปโหลดไม่สำเร็จ ลองอีกครั้ง หรือส่ง zip ทางข้อความส่วนตัวไปที่ sandy7273 พร้อมเลข issue ของคุณ"
+       data-up-cancelled="ยกเลิกการอัปโหลดแล้ว">
+    <h3>อัปโหลดไฟล์บันทึก (ไม่บังคับ)</h3>
+    <p class="fb-hint">เฉพาะผู้พัฒนาเท่านั้นที่เปิดไฟล์ได้ และไฟล์จะถูกลบหลังจาก 30 วัน ในไฟล์มีชื่อตัวละครและภาพหน้าจอเกม จึงให้อัปโหลดที่นี่หรือส่งทางข้อความส่วนตัวเท่านั้น ห้ามแนบใน issue</p>
+    <label for="fb-file-th">ไฟล์ zip บันทึก (ROW_Bot_logs_….zip)</label>
+    <input type="file" id="fb-file-th" accept=".zip,application/zip">
+    <div class="fb-up-row">
+      <button type="button" class="fb-up-send">อัปโหลด</button>
+      <button type="button" class="fb-up-cancel" hidden>ยกเลิก</button>
+    </div>
+    <progress class="fb-up-bar" max="100" hidden></progress>
+    <p class="fb-up-status" role="status" aria-live="polite" tabindex="-1"></p>
+  </div>
   <p>เมื่อกดส่ง เราจะเปิด issue สาธารณะบน GitHub ของเราให้คุณ ไม่ต้องมีบัญชี ถ้าเป็นคำถามหรือขอฟีเจอร์ จบที่ขั้นนี้ได้เลย อยากใช้แบบฟอร์มของ GitHub เอง? <a class="dl" href="https://github.com/xxdadixx/rownw-bot/issues/new?title=Bug%3A+&amp;body=Version+%28the+%28i%29+button+at+the+top+right+of+the+app%29%3A%0A%0AWhat+happened%3A%0A%0AWhat+you+expected%3A%0A%0ASteps+to+make+it+happen%3A%0A%0ALogs+sent+on+Discord%3A+yes+%2F+no%0A">New issue</a> · <a href="https://github.com/xxdadixx/rownw-bot/issues">ดู issue ที่เปิดอยู่</a></p>
 
   <h3>2. ส่งไฟล์บันทึก (เฉพาะบั๊ก) ทีละขั้นตอน</h3>
@@ -208,7 +252,7 @@
     <li>ถ้าถูกขอรายละเอียดเพิ่ม หรือเกมเพิ่งอัปเดต ให้เปิด <b>ภาพหน้าจอดีบัก</b> ที่ด้านบนของหน้านั้น แล้วให้บอตทำงานจนเกิดปัญหาอีกครั้ง</li>
     <li>กด <b>ส่งออก</b> ที่ด้านบนของหน้า <b>บันทึกการทำงาน</b> ถ้ามีแถบแจ้งข้อผิดพลาดขึ้นอยู่ ปุ่ม <b>ส่งออกบันทึก…</b> บนแถบนั้นก็ทำแบบเดียวกัน</li>
     <li>เลือกโฟลเดอร์แล้วกดบันทึก ไฟล์จะชื่อ <code>ROW_Bot_logs_&lt;วันที่&gt;_&lt;เวลา&gt;.zip</code></li>
-    <li>ใน Discord ให้เพิ่มเพื่อน <b class="fb-contact">sandy7273</b> ก่อน (Discord มักบล็อกข้อความจากคนที่ไม่ใช่เพื่อน) แล้วส่งไฟล์ zip ทางข้อความส่วนตัว พร้อมเลข issue ของคุณ ถ้า Discord บอกว่าไฟล์ใหญ่เกินไป ให้อัปโหลด zip ขึ้น Google Drive หรือ OneDrive สร้างลิงก์แชร์ แล้วส่งลิงก์นั้นทางข้อความส่วนตัวแทน</li>
+    <li>อัปโหลดไฟล์ zip: หลังส่งรายงานแล้ว ให้เลือกไฟล์ในกล่อง <b>อัปโหลดไฟล์บันทึก</b> ใต้แบบฟอร์ม หรือจะใช้ Discord ก็ได้ ให้เพิ่มเพื่อน <b class="fb-contact">sandy7273</b> ก่อน (Discord มักบล็อกข้อความจากคนที่ไม่ใช่เพื่อน) แล้วส่งไฟล์ zip ทางข้อความส่วนตัว พร้อมเลข issue ของคุณ ถ้า Discord บอกว่าไฟล์ใหญ่เกินไป ให้อัปโหลด zip ขึ้น Google Drive หรือ OneDrive สร้างลิงก์แชร์ แล้วส่งลิงก์นั้นทางข้อความส่วนตัวแทน</li>
   </ol>
 
   <h3>ในไฟล์ zip มีอะไรบ้าง</h3>
