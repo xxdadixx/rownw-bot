@@ -14,20 +14,20 @@
 <div class="glow"></div>
 <header class="top">
   <div class="brand"><img class="mark" src="icon.svg" width="44" height="44" alt=""><div><b>RO:NW Bot</b><small>Ragnarok: The New World · quest &amp; daily automation</small></div></div>
-  <nav><a href="#install">Install</a><a href="#updating">Updating</a><a href="#changes">Changelog</a></nav>
+  <nav><a href="#install">Install</a><a href="#updating">Updating</a><a href="#feedback">Feedback</a><a href="#changes">Changelog</a></nav>
 </header>
 
 <main>
   <section class="hero card">
     <div class="hero-text">
       <p class="eyebrow">Latest version · 2026-12-04</p>
-      <h1>RO:NW Bot <span class="ver">0.12.3</span></h1>
-      <ul><li>Please install this update: version numbers start again at 0.1.0 after it, and only 0.12.3 or newer recognises those as updates. Copies older than 0.12.3 will need one manual download from the update website.</li><li>New Guide, in English and Thai: press F1 or the book button in the header (it is also in About &amp; updates). It walks you from setting up MuMu Player (1280 × 720) to a running bot, then explains accounts, tasks, Start / Pause / Stop, watching a run, troubleshooting and updates.</li><li>Preview of the new window (set shell: crimson under gui: in config/config.yaml): a new Insights page shows where the bot&#x27;s time goes per routine, instance, account or character, points out what is worth a look, compares instances and exports CSV. Each character&#x27;s page shows its latest run as a timeline.</li><li>Windows in light mode: &quot;Delete account&quot; and the app&#x27;s other pop-up windows no longer show as an empty white box. They now follow the app&#x27;s own look on every PC.</li><li>Thai character names, guild names, titles and signatures are read correctly (Select Character, Character Info, guild member list) instead of as garbled letters, and the account cards show them, so Thai-named characters are recognised and switched to like any other. Characters saved earlier under a garbled name get their Thai name at the next scan or run.</li><li>Thai text is full size everywhere in the app, the activity log included (it was drawn tiny and hard to read).</li><li>Dark and Light mode: the sun / moon button in the header switches the whole app at once, and it remembers your choice.</li><li>English and Thai: the globe button in the header picks the app&#x27;s language (it applies after a restart). Game feature names such as Quest Board and Time Corridor stay as the game shows them.</li><li>Updates after this one install even when the bot was started from a PowerShell 7 window. Before, such an update stopped with &quot;Get-FileHash is not recognized&quot; and the old version stayed in place.</li></ul>
+      <h1>RO:NW Bot <span class="ver">0.1.1</span></h1>
+      <ul><li>Account switching: when the game answers a login with &quot;Account verification failed&quot;, the bot now logs that account in again (up to twice) instead of tapping the title screen until the switch timed out after 3 minutes. A misread &quot;Welcome back&quot; banner no longer cancels a switch; the Account panel still checks the login and UID.</li><li>Guild Dailies: when the guild quest is listed below other quests in the quest tracker and the character stands still, the bot finds it within about 20 seconds and taps it, instead of idling for up to 5 minutes. The round is reported complete only after a full tracker search on the field.</li><li>Characters are no longer duplicated under the instance&#x27;s name (&quot;Android Device-3&quot;, then &quot;(2)&quot;, &quot;(3)&quot;) when Character Info does not open. The run now counts for the character of the account logged in there, or for nobody when the bot cannot tell. Duplicates left by earlier versions are removed automatically.</li><li>Death is recognised even though the map and menus stay visible around the Death screen: the bot revives (Return to save point by default) instead of carrying on and failing Guild Dailies, Cat Cargo and Quest Board with &quot;Cannot auto-navigate while dead.&quot;</li><li>One window: the app now always opens the new window, with the instance list on the left and pages for the Dashboard, Accounts, Insights, Activity log, Settings and every instance, account and character. The old window and its &quot;Classic view&quot; are gone, and its settings are removed from config.yaml automatically.</li><li>Where things moved: task switches, Time Corridor and After dailies are on Settings; the emulator list, Rescan and MuMu folder are in the instance list (right-click) and on Settings; Start / Pause / Stop are in the toolbar and on each instance&#x27;s page; Character Details is the character&#x27;s page (Overview, Stats, Wealth, Trade). Deep Scan All Logins is on each instance&#x27;s page and in its right-click menu.</li><li>Errors, warnings and &quot;update ready&quot; now show on every page, under the toolbar.</li><li>Each character&#x27;s portrait from Select Character (kept when the bot scans or switches characters) shows in the instance list, on the character and account pages and on the dashboard; the status is a coloured ring around it. Portraits stay on your PC and are never part of an update or an export.</li></ul>
     </div>
     <div class="hero-cta">
-      <a class="button" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.3/ROW_Bot_v0.12.3.zip">Download 0.12.3<span>ROW_Bot_v0.12.3.zip · 179 MB</span></a>
+      <a class="button" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.1/ROW_Bot_v0.1.1.zip">Download 0.1.1<span>ROW_Bot_v0.1.1.zip · 179 MB</span></a>
       <p class="dim">Windows 10 / 11 · portable, no installer</p>
-      <details><summary>SHA-256</summary><code>9fb0e75d37c9d791ec5276deb7a244e41fc8bd172f0ecba245b1e10407653632</code></details>
+      <details><summary>SHA-256</summary><code>5042506642be2bf5cbfdaad7c2d3557b80b145a8d4c5aa4249ade73c519284bf</code></details>
     </div>
   </section>
 
@@ -51,9 +51,146 @@
     </div>
   </section>
 
+  <section id="feedback" class="card feedback"><h2>Feedback <span class="dim">· แจ้งปัญหาและข้อเสนอแนะ</span></h2><input type="radio" name="fb-lang" id="fb-en" checked><input type="radio" name="fb-lang" id="fb-th"><div class="fb-tabs"><label for="fb-en">EN</label><label for="fb-th">ไทย</label></div><div class="fb-panels"><div class="fb-panel fb-en" lang="en">
+  <h3>What to report</h3>
+  <ul>
+    <li><b>A bug</b>: the bot got stuck, crashed or clicked the wrong thing. <i>Send your logs.</i></li>
+    <li><b>Broken after a game update</b>: a routine stopped working after a game patch. <i>Send your logs, with Debug screenshots on.</i></li>
+    <li><b>A feature request</b>: an idea for a new routine or setting. No logs needed.</li>
+    <li><b>A question or feedback</b>: setup help, or what you think. No logs needed.</li>
+  </ul>
+
+  <h3>1. Tell us what happened</h3>
+  <form class="fb-form" action="https://github.com/xxdadixx/rownw-bot/issues/new" method="get" target="_blank" data-lang="en"
+        data-err-category="Pick a category."
+        data-err-message="Write at least 10 characters."
+        data-err-contact="Keep it under 100 characters."
+        data-ok="GitHub opened in a new tab: check the text and press Submit there. A bug? DM your zip to sandy7273."
+        data-blocked="Your browser blocked the new tab. Open the issue yourself, check the text and press Submit. A bug? DM your zip to sandy7273."
+        data-trimmed="Your message was too long for the link: paste the rest into the issue on GitHub."
+        data-open-link="Open the issue on GitHub">
+    <div class="fb-field">
+      <label for="fb-cat-en">Category</label>
+      <select id="fb-cat-en" name="title" required aria-describedby="fb-err-category-en">
+        <option value="" disabled selected>Choose a category…</option>
+        <option value="[Bug] ">Bug report</option>
+        <option value="[Feature] ">Feature request</option>
+        <option value="[Feedback] ">General feedback</option>
+      </select>
+      <p class="fb-err" id="fb-err-category-en"></p>
+    </div>
+    <div class="fb-field">
+      <label for="fb-msg-en">Message</label>
+      <textarea id="fb-msg-en" name="body" required minlength="10" maxlength="4000" rows="6"
+                aria-describedby="fb-msg-hint-en fb-err-message-en"></textarea>
+      <p class="fb-hint" id="fb-msg-hint-en">What happened, what you expected, and the steps. Your version is under the (i) button at the top right of the app.</p>
+      <p class="fb-err" id="fb-err-message-en"></p>
+    </div>
+    <div class="fb-field">
+      <label for="fb-contact-en">Contact or Discord handle (optional)</label>
+      <input id="fb-contact-en" name="contact" type="text" maxlength="100" autocomplete="off"
+             aria-describedby="fb-contact-hint-en fb-err-contact-en">
+      <p class="fb-hint" id="fb-contact-hint-en">Shown publicly on the GitHub issue, so leave out anything private.</p>
+      <p class="fb-err" id="fb-err-contact-en"></p>
+    </div>
+    <p class="fb-note">Reporting a bug? After sending, export your logs from <b>Activity log</b> → <b>Export</b> and DM the zip to <b>sandy7273</b> (<a href="#fb-steps-en">step by step</a>). Your Discord webhook link, passwords and tokens are removed automatically, but character names and game screenshots can still be in it: send it by DM only, never on the issue.</p>
+    <button class="fb-send" type="submit">Open on GitHub</button>
+    <p class="fb-status" id="fb-status-en" role="status" aria-live="polite"></p>
+  </form>
+  <p>Sending opens GitHub in a new tab with your text filled in; you press Submit there (a free GitHub account is needed). Questions and feature requests stop here. Prefer GitHub's own form? <a class="dl" href="https://github.com/xxdadixx/rownw-bot/issues/new?title=Bug%3A+&amp;body=Version+%28the+%28i%29+button+at+the+top+right+of+the+app%29%3A%0A%0AWhat+happened%3A%0A%0AWhat+you+expected%3A%0A%0ASteps+to+make+it+happen%3A%0A%0ALogs+sent+on+Discord%3A+yes+%2F+no%0A">New issue</a> · <a href="https://github.com/xxdadixx/rownw-bot/issues">See open issues</a>.</p>
+
+  <h3>2. Send your logs (bugs only), step by step</h3>
+  <ol class="fb-steps" id="fb-steps-en">
+    <li>Open <b>Activity log</b> in the left menu.</li>
+    <li>Asked for more detail, or the game just updated? Switch on <b>Debug screenshots</b> at the top of that page, then run the bot until the problem happens again.</li>
+    <li>Press <b>Export</b> at the top of the <b>Activity log</b> page. When an error notice is showing, its <b>Export logs…</b> button does the same.</li>
+    <li>Pick a folder and press Save. The file is named <code>ROW_Bot_logs_&lt;date&gt;_&lt;time&gt;.zip</code>.</li>
+    <li>On Discord, add <b class="fb-contact">sandy7273</b> as a friend (Discord often blocks messages from strangers), then send the zip in a direct message with your issue number. Discord says the file is too big? Upload the zip to Google Drive or OneDrive, make a share link and send the link in the direct message instead.</li>
+  </ol>
+
+  <h3>What is in the zip</h3>
+  <ul>
+    <li><code>diagnostics.txt</code>: app version, Windows version, your MuMu instances and where MuMu is installed.</li>
+    <li><code>logs/</code>: what the bot did. These can show your character names.</li>
+    <li><code>debug/</code>: screenshots of the game screen from failures in the last 7 days.</li>
+    <li><code>config/config.yaml</code>: your settings. Your Discord webhook link and any password or token are removed from this copy.</li>
+  </ul>
+  <p>The report and settings also contain folder paths on your PC, which often include your Windows user name.</p>
+  <p class="fb-warn">Login names (accounts.json) are never included. Still, send the zip only by direct message. <b>Never attach it to a GitHub issue</b>: issues are public.</p>
+</div>
+<div class="fb-panel fb-th" lang="th">
+  <h3>แจ้งเรื่องอะไรได้บ้าง</h3>
+  <ul>
+    <li><b>บั๊ก</b>: บอตค้าง แอปปิดเอง หรือกดผิดที่ <i>ส่งไฟล์บันทึกมาด้วย</i></li>
+    <li><b>ใช้ไม่ได้หลังเกมอัปเดต</b>: รูทีนหยุดทำงานหลังเกมแพตช์ <i>ส่งไฟล์บันทึก โดยเปิดภาพหน้าจอดีบักไว้</i></li>
+    <li><b>ขอฟีเจอร์</b>: ไอเดียรูทีนหรือการตั้งค่าใหม่ ไม่ต้องส่งไฟล์บันทึก</li>
+    <li><b>คำถามหรือความเห็น</b>: ขอความช่วยเหลือเรื่องการตั้งค่า หรือบอกว่าคิดยังไง ไม่ต้องส่งไฟล์บันทึก</li>
+  </ul>
+
+  <h3>1. บอกเราว่าเกิดอะไรขึ้น</h3>
+  <form class="fb-form" action="https://github.com/xxdadixx/rownw-bot/issues/new" method="get" target="_blank" data-lang="th"
+        data-err-category="เลือกหมวดหมู่"
+        data-err-message="เขียนอย่างน้อย 10 ตัวอักษร"
+        data-err-contact="ใส่ได้ไม่เกิน 100 ตัวอักษร"
+        data-ok="เปิด GitHub ในแท็บใหม่แล้ว ตรวจข้อความแล้วกด Submit ที่นั่น ถ้าเป็นบั๊ก ส่ง zip ทางข้อความส่วนตัวไปที่ sandy7273"
+        data-blocked="เบราว์เซอร์บล็อกแท็บใหม่ ให้เปิด issue เอง ตรวจข้อความแล้วกด Submit ถ้าเป็นบั๊ก ส่ง zip ทางข้อความส่วนตัวไปที่ sandy7273"
+        data-trimmed="ข้อความยาวเกินกว่าจะใส่ในลิงก์ได้ทั้งหมด ให้วางส่วนที่เหลือใน issue บน GitHub"
+        data-open-link="เปิด issue บน GitHub">
+    <div class="fb-field">
+      <label for="fb-cat-th">หมวดหมู่</label>
+      <select id="fb-cat-th" name="title" required aria-describedby="fb-err-category-th">
+        <option value="" disabled selected>เลือกหมวดหมู่…</option>
+        <option value="[Bug] ">รายงานบั๊ก</option>
+        <option value="[Feature] ">ขอฟีเจอร์</option>
+        <option value="[Feedback] ">ความเห็นทั่วไป</option>
+      </select>
+      <p class="fb-err" id="fb-err-category-th"></p>
+    </div>
+    <div class="fb-field">
+      <label for="fb-msg-th">ข้อความ</label>
+      <textarea id="fb-msg-th" name="body" required minlength="10" maxlength="4000" rows="6"
+                aria-describedby="fb-msg-hint-th fb-err-message-th"></textarea>
+      <p class="fb-hint" id="fb-msg-hint-th">เกิดอะไรขึ้น คาดว่าควรเป็นอย่างไร และขั้นตอนที่ทำ ดูเวอร์ชันได้จากปุ่ม (i) ที่มุมขวาบนของแอป</p>
+      <p class="fb-err" id="fb-err-message-th"></p>
+    </div>
+    <div class="fb-field">
+      <label for="fb-contact-th">ช่องทางติดต่อหรือชื่อ Discord (ไม่บังคับ)</label>
+      <input id="fb-contact-th" name="contact" type="text" maxlength="100" autocomplete="off"
+             aria-describedby="fb-contact-hint-th fb-err-contact-th">
+      <p class="fb-hint" id="fb-contact-hint-th">จะแสดงต่อสาธารณะบน issue ใน GitHub จึงไม่ควรใส่ข้อมูลส่วนตัว</p>
+      <p class="fb-err" id="fb-err-contact-th"></p>
+    </div>
+    <p class="fb-note">ถ้าเป็นบั๊ก หลังส่งแล้วให้ส่งออกไฟล์บันทึกจาก <b>บันทึกการทำงาน</b> → <b>ส่งออก</b> แล้วส่ง zip ทางข้อความส่วนตัวไปที่ <b>sandy7273</b> (<a href="#fb-steps-th">ดูทีละขั้นตอน</a>) แอปลบลิงก์ Discord webhook รหัสผ่าน และโทเคนออกให้อัตโนมัติ แต่ในไฟล์ยังอาจมีชื่อตัวละครและภาพหน้าจอเกม จึงต้องส่งทางข้อความส่วนตัวเท่านั้น ห้ามแนบใน issue</p>
+    <button class="fb-send" type="submit">เปิดบน GitHub</button>
+    <p class="fb-status" id="fb-status-th" role="status" aria-live="polite"></p>
+  </form>
+  <p>เมื่อกดส่ง GitHub จะเปิดในแท็บใหม่พร้อมข้อความที่คุณเขียน แล้วกด Submit ที่นั่น (ต้องมีบัญชี GitHub สมัครฟรี) ถ้าเป็นคำถามหรือขอฟีเจอร์ จบที่ขั้นนี้ได้เลย อยากใช้แบบฟอร์มของ GitHub เอง? <a class="dl" href="https://github.com/xxdadixx/rownw-bot/issues/new?title=Bug%3A+&amp;body=Version+%28the+%28i%29+button+at+the+top+right+of+the+app%29%3A%0A%0AWhat+happened%3A%0A%0AWhat+you+expected%3A%0A%0ASteps+to+make+it+happen%3A%0A%0ALogs+sent+on+Discord%3A+yes+%2F+no%0A">New issue</a> · <a href="https://github.com/xxdadixx/rownw-bot/issues">ดู issue ที่เปิดอยู่</a></p>
+
+  <h3>2. ส่งไฟล์บันทึก (เฉพาะบั๊ก) ทีละขั้นตอน</h3>
+  <ol class="fb-steps" id="fb-steps-th">
+    <li>เปิด <b>บันทึกการทำงาน</b> ในเมนูด้านซ้าย</li>
+    <li>ถ้าถูกขอรายละเอียดเพิ่ม หรือเกมเพิ่งอัปเดต ให้เปิด <b>ภาพหน้าจอดีบัก</b> ที่ด้านบนของหน้านั้น แล้วให้บอตทำงานจนเกิดปัญหาอีกครั้ง</li>
+    <li>กด <b>ส่งออก</b> ที่ด้านบนของหน้า <b>บันทึกการทำงาน</b> ถ้ามีแถบแจ้งข้อผิดพลาดขึ้นอยู่ ปุ่ม <b>ส่งออกบันทึก…</b> บนแถบนั้นก็ทำแบบเดียวกัน</li>
+    <li>เลือกโฟลเดอร์แล้วกดบันทึก ไฟล์จะชื่อ <code>ROW_Bot_logs_&lt;วันที่&gt;_&lt;เวลา&gt;.zip</code></li>
+    <li>ใน Discord ให้เพิ่มเพื่อน <b class="fb-contact">sandy7273</b> ก่อน (Discord มักบล็อกข้อความจากคนที่ไม่ใช่เพื่อน) แล้วส่งไฟล์ zip ทางข้อความส่วนตัว พร้อมเลข issue ของคุณ ถ้า Discord บอกว่าไฟล์ใหญ่เกินไป ให้อัปโหลด zip ขึ้น Google Drive หรือ OneDrive สร้างลิงก์แชร์ แล้วส่งลิงก์นั้นทางข้อความส่วนตัวแทน</li>
+  </ol>
+
+  <h3>ในไฟล์ zip มีอะไรบ้าง</h3>
+  <ul>
+    <li><code>diagnostics.txt</code>: เวอร์ชันแอป เวอร์ชัน Windows อินสแตนซ์ MuMu ของคุณ และตำแหน่งที่ติดตั้ง MuMu</li>
+    <li><code>logs/</code>: สิ่งที่บอตทำ อาจมีชื่อตัวละครของคุณอยู่ด้วย</li>
+    <li><code>debug/</code>: ภาพหน้าจอเกมตอนที่ล้มเหลวในช่วง 7 วันล่าสุด</li>
+    <li><code>config/config.yaml</code>: การตั้งค่าของคุณ โดยแอปจะลบลิงก์ Discord webhook รวมถึงรหัสผ่านหรือโทเคนต่าง ๆ ออกจากสำเนานี้</li>
+  </ul>
+  <p>ในรายงานและการตั้งค่ายังมีพาธโฟลเดอร์ในเครื่องของคุณ ซึ่งมักมีชื่อผู้ใช้ Windows อยู่ด้วย</p>
+  <p class="fb-warn">ไม่มีชื่อล็อกอิน (accounts.json) อยู่ในไฟล์ แต่ก็ควรส่ง zip ทางข้อความส่วนตัวเท่านั้น <b>ห้ามแนบไฟล์ใน issue บน GitHub</b> เพราะทุกคนเห็นได้</p>
+</div>
+</div><script>if ((navigator.language || '').toLowerCase().startsWith('th')) document.getElementById('fb-th').checked = true;</script></section>
+
   <section id="changes">
-    <h2>Changelog <span class="dim">· 4 versions</span></h2>
-    <article class="release" id="v0.12.3"><header><h3><a href="#v0.12.3">0.12.3</a></h3><span class="badge">Latest</span><time>2026-12-04</time></header><ul><li>Please install this update: version numbers start again at 0.1.0 after it, and only 0.12.3 or newer recognises those as updates. Copies older than 0.12.3 will need one manual download from the update website.</li><li>New Guide, in English and Thai: press F1 or the book button in the header (it is also in About &amp; updates). It walks you from setting up MuMu Player (1280 × 720) to a running bot, then explains accounts, tasks, Start / Pause / Stop, watching a run, troubleshooting and updates.</li><li>Preview of the new window (set shell: crimson under gui: in config/config.yaml): a new Insights page shows where the bot&#x27;s time goes per routine, instance, account or character, points out what is worth a look, compares instances and exports CSV. Each character&#x27;s page shows its latest run as a timeline.</li><li>Windows in light mode: &quot;Delete account&quot; and the app&#x27;s other pop-up windows no longer show as an empty white box. They now follow the app&#x27;s own look on every PC.</li><li>Thai character names, guild names, titles and signatures are read correctly (Select Character, Character Info, guild member list) instead of as garbled letters, and the account cards show them, so Thai-named characters are recognised and switched to like any other. Characters saved earlier under a garbled name get their Thai name at the next scan or run.</li><li>Thai text is full size everywhere in the app, the activity log included (it was drawn tiny and hard to read).</li><li>Dark and Light mode: the sun / moon button in the header switches the whole app at once, and it remembers your choice.</li><li>English and Thai: the globe button in the header picks the app&#x27;s language (it applies after a restart). Game feature names such as Quest Board and Time Corridor stay as the game shows them.</li><li>Updates after this one install even when the bot was started from a PowerShell 7 window. Before, such an update stopped with &quot;Get-FileHash is not recognized&quot; and the old version stayed in place.</li></ul><div class=dls><a class="dl" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.3/ROW_Bot_v0.12.3.zip">Full download · ROW_Bot_v0.12.3.zip <span>179 MB</span></a><a class="dl minor" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.3/ROW_Bot_patch_0.12.2_to_0.12.3.zip">Patch from 0.12.2 · ROW_Bot_patch_0.12.2_to_0.12.3.zip <span>18 MB</span></a></div><details><summary>SHA-256 checksums</summary><div class=sums><div><span>ROW_Bot_v0.12.3.zip</span><code>9fb0e75d37c9d791ec5276deb7a244e41fc8bd172f0ecba245b1e10407653632</code></div><div><span>ROW_Bot_patch_0.12.2_to_0.12.3.zip</span><code>530c7d2e77d42a8c52fcac54cbfabeb3b19a02694147dc60c6d24ecd50b6ddf6</code></div></div></details></article>
+    <h2>Changelog <span class="dim">· 5 versions</span></h2>
+    <article class="release" id="v0.1.1"><header><h3><a href="#v0.1.1">0.1.1</a></h3><span class="badge">Latest</span><time>2026-12-04</time></header><ul><li>Account switching: when the game answers a login with &quot;Account verification failed&quot;, the bot now logs that account in again (up to twice) instead of tapping the title screen until the switch timed out after 3 minutes. A misread &quot;Welcome back&quot; banner no longer cancels a switch; the Account panel still checks the login and UID.</li><li>Guild Dailies: when the guild quest is listed below other quests in the quest tracker and the character stands still, the bot finds it within about 20 seconds and taps it, instead of idling for up to 5 minutes. The round is reported complete only after a full tracker search on the field.</li><li>Characters are no longer duplicated under the instance&#x27;s name (&quot;Android Device-3&quot;, then &quot;(2)&quot;, &quot;(3)&quot;) when Character Info does not open. The run now counts for the character of the account logged in there, or for nobody when the bot cannot tell. Duplicates left by earlier versions are removed automatically.</li><li>Death is recognised even though the map and menus stay visible around the Death screen: the bot revives (Return to save point by default) instead of carrying on and failing Guild Dailies, Cat Cargo and Quest Board with &quot;Cannot auto-navigate while dead.&quot;</li><li>One window: the app now always opens the new window, with the instance list on the left and pages for the Dashboard, Accounts, Insights, Activity log, Settings and every instance, account and character. The old window and its &quot;Classic view&quot; are gone, and its settings are removed from config.yaml automatically.</li><li>Where things moved: task switches, Time Corridor and After dailies are on Settings; the emulator list, Rescan and MuMu folder are in the instance list (right-click) and on Settings; Start / Pause / Stop are in the toolbar and on each instance&#x27;s page; Character Details is the character&#x27;s page (Overview, Stats, Wealth, Trade). Deep Scan All Logins is on each instance&#x27;s page and in its right-click menu.</li><li>Errors, warnings and &quot;update ready&quot; now show on every page, under the toolbar.</li><li>Each character&#x27;s portrait from Select Character (kept when the bot scans or switches characters) shows in the instance list, on the character and account pages and on the dashboard; the status is a coloured ring around it. Portraits stay on your PC and are never part of an update or an export.</li></ul><div class=dls><a class="dl" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.1/ROW_Bot_v0.1.1.zip">Full download · ROW_Bot_v0.1.1.zip <span>179 MB</span></a><a class="dl minor" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.1/ROW_Bot_patch_0.12.3_to_0.1.1.zip">Patch from 0.12.3 · ROW_Bot_patch_0.12.3_to_0.1.1.zip <span>9.7 MB</span></a></div><details><summary>SHA-256 checksums</summary><div class=sums><div><span>ROW_Bot_v0.1.1.zip</span><code>5042506642be2bf5cbfdaad7c2d3557b80b145a8d4c5aa4249ade73c519284bf</code></div><div><span>ROW_Bot_patch_0.12.3_to_0.1.1.zip</span><code>f95863c3639d18f261b65ce37f884e5ca69232cf6021af09dda1bf354919d29c</code></div></div></details></article>
+<article class="release" id="v0.12.3"><header><h3><a href="#v0.12.3">0.12.3</a></h3><time>2026-12-04</time></header><ul><li>Please install this update: version numbers start again at 0.1.0 after it, and only 0.12.3 or newer recognises those as updates. Copies older than 0.12.3 will need one manual download from the update website.</li><li>New Guide, in English and Thai: press F1 or the book button in the header (it is also in About &amp; updates). It walks you from setting up MuMu Player (1280 × 720) to a running bot, then explains accounts, tasks, Start / Pause / Stop, watching a run, troubleshooting and updates.</li><li>Preview of the new window (set shell: crimson under gui: in config/config.yaml): a new Insights page shows where the bot&#x27;s time goes per routine, instance, account or character, points out what is worth a look, compares instances and exports CSV. Each character&#x27;s page shows its latest run as a timeline.</li><li>Windows in light mode: &quot;Delete account&quot; and the app&#x27;s other pop-up windows no longer show as an empty white box. They now follow the app&#x27;s own look on every PC.</li><li>Thai character names, guild names, titles and signatures are read correctly (Select Character, Character Info, guild member list) instead of as garbled letters, and the account cards show them, so Thai-named characters are recognised and switched to like any other. Characters saved earlier under a garbled name get their Thai name at the next scan or run.</li><li>Thai text is full size everywhere in the app, the activity log included (it was drawn tiny and hard to read).</li><li>Dark and Light mode: the sun / moon button in the header switches the whole app at once, and it remembers your choice.</li><li>English and Thai: the globe button in the header picks the app&#x27;s language (it applies after a restart). Game feature names such as Quest Board and Time Corridor stay as the game shows them.</li><li>Updates after this one install even when the bot was started from a PowerShell 7 window. Before, such an update stopped with &quot;Get-FileHash is not recognized&quot; and the old version stayed in place.</li></ul><div class=dls><a class="dl" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.3/ROW_Bot_v0.12.3.zip">Full download · ROW_Bot_v0.12.3.zip <span>179 MB</span></a><a class="dl minor" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.3/ROW_Bot_patch_0.12.2_to_0.12.3.zip">Patch from 0.12.2 · ROW_Bot_patch_0.12.2_to_0.12.3.zip <span>18 MB</span></a></div><details><summary>SHA-256 checksums</summary><div class=sums><div><span>ROW_Bot_v0.12.3.zip</span><code>9fb0e75d37c9d791ec5276deb7a244e41fc8bd172f0ecba245b1e10407653632</code></div><div><span>ROW_Bot_patch_0.12.2_to_0.12.3.zip</span><code>530c7d2e77d42a8c52fcac54cbfabeb3b19a02694147dc60c6d24ecd50b6ddf6</code></div></div></details></article>
 <article class="release" id="v0.12.2"><header><h3><a href="#v0.12.2">0.12.2</a></h3><time>2026-12-03</time></header><ul><li>A screen capture that stalls (the emulator briefly drops off adb) no longer ends that instance&#x27;s run: the bot reconnects and tries again, up to 3 times, before giving up.</li><li>Guild Dailies: when the game ignores Go (the Event screen stays open), the bot notices within seconds instead of waiting 3 minutes, checks the field (a death screen there is handled) and taps Go once more.</li><li>Every detected death now keeps a screenshot in the debug folder.</li></ul><div class=dls><a class="dl" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.2/ROW_Bot_v0.12.2.zip">Full download · ROW_Bot_v0.12.2.zip <span>171 MB</span></a><a class="dl minor" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.2/ROW_Bot_patch_0.12.0_to_0.12.2.zip">Patch from 0.12.0 · ROW_Bot_patch_0.12.0_to_0.12.2.zip <span>9.4 MB</span></a></div><details><summary>SHA-256 checksums</summary><div class=sums><div><span>ROW_Bot_v0.12.2.zip</span><code>5fde38a163dfe9d15a0e657fd758540095fdc1887c541e4f0c4f9732a2002bac</code></div><div><span>ROW_Bot_patch_0.12.0_to_0.12.2.zip</span><code>ac36a7e90693c04f9d5c277230673273628021900a0316c55363b631621abed4</code></div></div></details></article>
 <article class="release" id="v0.12.0"><header><h3><a href="#v0.12.0">0.12.0</a></h3><time>2026-12-03</time></header><ul><li>New app icon: a cheeky little winged jelly, on the window, the taskbar, ROW_Bot.exe and the update website.</li><li>About &amp; updates: the (i) button in the header shows the installed version, its release date and notes, earlier versions, whether an update is out (with Check now), and links to the update website and GitHub releases. The notes are the same ones the website shows.</li></ul><div class=dls><a class="dl" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.0/ROW_Bot_v0.12.0.zip">Full download · ROW_Bot_v0.12.0.zip <span>171 MB</span></a><a class="dl minor" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.12.0/ROW_Bot_patch_0.11.1_to_0.12.0.zip">Patch from 0.11.1 · ROW_Bot_patch_0.11.1_to_0.12.0.zip <span>9.4 MB</span></a></div><details><summary>SHA-256 checksums</summary><div class=sums><div><span>ROW_Bot_v0.12.0.zip</span><code>ee341ea56734bbab6c3ce718810aa72929fb54fa8bea5a92c568a9adbed58e68</code></div><div><span>ROW_Bot_patch_0.11.1_to_0.12.0.zip</span><code>b6b25107f0a54c36c1fc95a5ef74c739cfe09b33e0964351efe4c24758758a10</code></div></div></details></article>
 <article class="release" id="v0.11.1"><header><h3><a href="#v0.11.1">0.11.1</a></h3><time>2026-12-03</time></header><ul><li>The download contains only what the app needs: reference screenshots and developer calibration notes are no longer included, and every new install starts from the default settings.</li><li>Installing this update removes those leftover files from 0.11.0.</li></ul><div class=dls><a class="dl" href="https://github.com/xxdadixx/rownw-bot/releases/download/v0.11.1/ROW_Bot_v0.11.1.zip">Full download · ROW_Bot_v0.11.1.zip <span>170 MB</span></a></div><details><summary>SHA-256 checksums</summary><div class=sums><div><span>ROW_Bot_v0.11.1.zip</span><code>abf624e711face762d771ed886e5dec2a13a4d720fc3e3b579e5836e70d28b71</code></div></div></details></article>
@@ -64,5 +201,6 @@
   <p>Automating a game may break its Terms of Service. Use at your own risk. Not affiliated with the game's publishers.</p>
   <p><a href="https://github.com/xxdadixx/rownw-bot/releases">All release files on GitHub</a></p>
 </footer>
+<script src="feedback.js" defer></script>
 </body>
 </html>
