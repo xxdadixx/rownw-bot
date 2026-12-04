@@ -1,5 +1,27 @@
 [
  {
+  "version": "0.1.2",
+  "date": "2026-12-05",
+  "notes": [
+   "Detect All and Deep Scan now work on an emulator whose game has only one saved login. Before, the bot kept tapping a saved-login list that the game does not show in that case, until it timed out or stopped with \"the Account panel did not open on the title screen\". It now logs that one login in again and carries on.",
+   "Switching an emulator to a login its game has not saved now stops at once and asks you to log in to it there once by hand, instead of tapping for a list that is not there."
+  ],
+  "page": "https://xxdadixx.github.io/rownw-bot/#v0.1.2",
+  "full": {
+   "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.2/ROW_Bot_v0.1.2.zip",
+   "sha256": "fe1b4b2e5d2c4a936faf363592f87e418331471d1f3df28fe1af7e1ecc33b5b9",
+   "size": 178953936
+  },
+  "patch": {
+   "from": "0.1.1",
+   "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.2/ROW_Bot_patch_0.1.1_to_0.1.2.zip",
+   "sha256": "a3f46d3ff03844981318ab78cb7a43737b27a1e42a856847074ea643789b5000",
+   "size": 9649204
+  },
+  "manifest": "https://xxdadixx.github.io/rownw-bot/releases/0.1.2/manifest.json",
+  "release": 4
+ },
+ {
   "version": "0.1.1",
   "date": "2026-12-04",
   "notes": [
