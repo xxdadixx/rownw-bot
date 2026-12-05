@@ -1,30 +1,32 @@
 {
  "schema": 1,
- "version": "0.1.5",
+ "version": "0.1.6",
  "date": "2026-12-05",
  "notes": [
-  "Updates installed from inside the app work again. Before, Restart to finish closed the app and nothing was installed. If that happened to you, download this version once from the update website; later updates install from the app. The app now closes only once the installer has started; if it does not start, the app stays open and says so.",
-  "Detect All registers every saved login, also logins numbered in sequence (such as \u2026111, \u2026114, \u2026118). Before, most of them were taken for one account and never registered, so Deep Scan checked only 2 of 4 logins and Start never ran the others. Run Detect All once to add the missing accounts. Deep Scan now lists any saved login it skips, with the reason.",
-  "Detect All no longer stops with \"the game logged in \u2026, not \u2026\" when the Welcome back banner is misread by a letter: it checks the login on the Account panel instead, as account switching already does.",
-  "The game's \"currently in an Offline Battle \u2026 Do you want to continue?\" prompt is answered: a run confirms it (it plays that character), and Detect All and Deep Scan cancel it and leave that character's Offline Battle running (its class and level stay unread). Before, the bot tapped behind the prompt until the scan failed.",
-  "Start now says what it started: which instances, which accounts in what order, their characters, and the Auto pool. Every account it skipped gets the reason (no enabled characters, login not saved on that emulator, emulator busy or not running). Starting an instance that is already running says so instead of doing nothing.",
-  "Pause says what it paused or resumed, that the game stays open and logged in, and how to carry on. The toolbar button reads Resume while everything is paused. Pausing one instance or account lists what is still running.",
-  "Stop asks first, lists what is running, and explains what stopping does: the current routine is cut off at its next safe step, routines already done today stay done, and the cut one runs again at the next Start. F8 still stops at once without asking. Pause and Stop are greyed out while nothing runs.",
-  "Results show in the bar under the toolbar. Information hides after 12 seconds (not while the mouse is on it); warnings and errors stay until you close them. A scheduled start leaves its start report on screen.",
-  "Buttons light up under the mouse and show a ring when you move with Tab. Start, Detect All, Deep Scan, Rescan and Export logs show a spinner while they work. Detect All, Deep Scan and Sync Login & UID say where they started."
+  "Four new daily tasks, each with its own switch on Settings (on by default). They run once a day per character, right after Check-in & Mail, and are skipped when the game shows they are already done.",
+  "Guild Sign-In: taps Sign In under Guild Benefits.",
+  "Free Shop Meals: takes the free Daily Hearty Meal in the Supply Shop and in the Guild Shop. It buys only when the price is 0 and the button says Free.",
+  "Free Pet Wish: makes the free Wish x1 in the Common pool. It never uses tickets and never taps Wish x10.",
+  "Retrieve Rewards: taps Retrieve All on Event > Retrieve to collect the rewards of dailies you missed. It is free; if the game ever asks for currency, the bot cancels.",
+  "The app starts again after a run on a frozen emulator. Before, a frozen MuMu instance could leave the bot's own ADB stuck after the app closed, and the next start showed \"No usable ADB\" until it was ended by hand. Closing the app and starting it now end a stuck ADB of the bot (never MuMu's own) and start it again.",
+  "Launch instances (Settings > Emulator): pick which MuMu instances to start, and the bot starts them and opens the game on each one. It first checks every instance's settings and says, in plain words, what doesn't match what the bot needs (1280\u00d7720 landscape, DPI 240, ADB reachable, the game installed) and how to fix it. Fix settings sets the resolution and DPI of a stopped instance for you; MuMu applies them when the instance starts. It doesn't start the bot: press Start when the games are open.",
+  "Start now starts MuMu for you. Press Start on an instance, account or character (or let the scheduled start run) and, if its MuMu instance is stopped, the bot starts it, fixes its display settings first when they are wrong, opens the game, logs in and runs the tasks. A running instance whose game is closed gets the game opened. Several instances start together; each begins as soon as its own game is open. Accounts set to Auto still use instances that are already running.",
+  "After the bot opens the game, it waits for the game to finish starting before it presses Back. Before, a Back press during the start-up screen sent the game behind Android's home screen and the run got stuck there. If the game ever ends up behind the home screen, the bot now brings it back to the front.",
+  "Deep Scan All Logins (Accounts > Discover) now opens a window where you tick the instances to scan. Press Scan and every ticked instance scans at the same time; stopped instances are started first (MuMu, then the game). When the last one finishes, one message lists each instance's result and any login that was skipped or failed. A login open on another instance is still skipped, never logged into: scan again to catch it. The one-instance Deep Scan on the instance page also starts a stopped instance.",
+  "Saving accounts no longer crashes a run when another program (antivirus, Windows Search) holds the file for a moment: the bot tries again for up to 2 seconds."
  ],
- "page": "https://xxdadixx.github.io/rownw-bot/#v0.1.5",
+ "page": "https://xxdadixx.github.io/rownw-bot/#v0.1.6",
  "full": {
-  "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.5/ROW_Bot_v0.1.5.zip",
-  "sha256": "7ed2cfe9a57e035a54fea9a66a78e4bc8fe2bd07748305a44c9a665056185861",
-  "size": 178977430
+  "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.6/ROW_Bot_v0.1.6.zip",
+  "sha256": "b3c043c475dff7fa70cc74c0f51061e929948b19351acf57138e702df51738a3",
+  "size": 179032979
  },
  "patch": {
-  "from": "0.1.2",
-  "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.5/ROW_Bot_patch_0.1.2_to_0.1.5.zip",
-  "sha256": "f4c4154c02c8237b3698e06acff21780ee12f976e286c785e0563a0e8154e097",
-  "size": 9674788
+  "from": "0.1.5",
+  "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.6/ROW_Bot_patch_0.1.5_to_0.1.6.zip",
+  "sha256": "1d208f4cb21463ea735e41c43c6bf15ab1af7721689fceeaa3759e96d538028e",
+  "size": 9728138
  },
- "manifest": "https://xxdadixx.github.io/rownw-bot/releases/0.1.5/manifest.json",
- "release": 7
+ "manifest": "https://xxdadixx.github.io/rownw-bot/releases/0.1.6/manifest.json",
+ "release": 14
 }
