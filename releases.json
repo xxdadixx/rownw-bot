@@ -1,5 +1,34 @@
 [
  {
+  "version": "0.1.5",
+  "date": "2026-12-05",
+  "notes": [
+   "Updates installed from inside the app work again. Before, Restart to finish closed the app and nothing was installed. If that happened to you, download this version once from the update website; later updates install from the app. The app now closes only once the installer has started; if it does not start, the app stays open and says so.",
+   "Detect All registers every saved login, also logins numbered in sequence (such as \u2026111, \u2026114, \u2026118). Before, most of them were taken for one account and never registered, so Deep Scan checked only 2 of 4 logins and Start never ran the others. Run Detect All once to add the missing accounts. Deep Scan now lists any saved login it skips, with the reason.",
+   "Detect All no longer stops with \"the game logged in \u2026, not \u2026\" when the Welcome back banner is misread by a letter: it checks the login on the Account panel instead, as account switching already does.",
+   "The game's \"currently in an Offline Battle \u2026 Do you want to continue?\" prompt is answered: a run confirms it (it plays that character), and Detect All and Deep Scan cancel it and leave that character's Offline Battle running (its class and level stay unread). Before, the bot tapped behind the prompt until the scan failed.",
+   "Start now says what it started: which instances, which accounts in what order, their characters, and the Auto pool. Every account it skipped gets the reason (no enabled characters, login not saved on that emulator, emulator busy or not running). Starting an instance that is already running says so instead of doing nothing.",
+   "Pause says what it paused or resumed, that the game stays open and logged in, and how to carry on. The toolbar button reads Resume while everything is paused. Pausing one instance or account lists what is still running.",
+   "Stop asks first, lists what is running, and explains what stopping does: the current routine is cut off at its next safe step, routines already done today stay done, and the cut one runs again at the next Start. F8 still stops at once without asking. Pause and Stop are greyed out while nothing runs.",
+   "Results show in the bar under the toolbar. Information hides after 12 seconds (not while the mouse is on it); warnings and errors stay until you close them. A scheduled start leaves its start report on screen.",
+   "Buttons light up under the mouse and show a ring when you move with Tab. Start, Detect All, Deep Scan, Rescan and Export logs show a spinner while they work. Detect All, Deep Scan and Sync Login & UID say where they started."
+  ],
+  "page": "https://xxdadixx.github.io/rownw-bot/#v0.1.5",
+  "full": {
+   "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.5/ROW_Bot_v0.1.5.zip",
+   "sha256": "7ed2cfe9a57e035a54fea9a66a78e4bc8fe2bd07748305a44c9a665056185861",
+   "size": 178977430
+  },
+  "patch": {
+   "from": "0.1.2",
+   "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.5/ROW_Bot_patch_0.1.2_to_0.1.5.zip",
+   "sha256": "f4c4154c02c8237b3698e06acff21780ee12f976e286c785e0563a0e8154e097",
+   "size": 9674788
+  },
+  "manifest": "https://xxdadixx.github.io/rownw-bot/releases/0.1.5/manifest.json",
+  "release": 7
+ },
+ {
   "version": "0.1.2",
   "date": "2026-12-05",
   "notes": [
