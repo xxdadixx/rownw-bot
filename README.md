@@ -2,21 +2,26 @@
 <h1 align="center">RO:NW Bot</h1>
 <p align="center">Quest &amp; daily automation for Ragnarok: The New World on MuMuPlayer · Windows 10 / 11 · portable</p>
 
-**Latest: 0.1.6** · 2026-12-05  
-[Download ROW_Bot_v0.1.6.zip](https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.6/ROW_Bot_v0.1.6.zip) (179 MB) · [Install guide and all versions](https://xxdadixx.github.io/rownw-bot/)
+**Latest: 0.1.7** · 2026-12-07 · **Bug fix**  
+[Download ROW_Bot_v0.1.7.zip](https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.7/ROW_Bot_v0.1.7.zip) (183 MB) · [Install guide and all versions](https://xxdadixx.github.io/rownw-bot/)
 
-### What's new in 0.1.6
-- Four new daily tasks, each with its own switch on Settings (on by default). They run once a day per character, right after Check-in &amp; Mail, and are skipped when the game shows they are already done.
-- Guild Sign-In: taps Sign In under Guild Benefits.
-- Free Shop Meals: takes the free Daily Hearty Meal in the Supply Shop and in the Guild Shop. It buys only when the price is 0 and the button says Free.
-- Free Pet Wish: makes the free Wish x1 in the Common pool. It never uses tickets and never taps Wish x10.
-- Retrieve Rewards: taps Retrieve All on Event &gt; Retrieve to collect the rewards of dailies you missed. It is free; if the game ever asks for currency, the bot cancels.
-- The app starts again after a run on a frozen emulator. Before, a frozen MuMu instance could leave the bot's own ADB stuck after the app closed, and the next start showed "No usable ADB" until it was ended by hand. Closing the app and starting it now end a stuck ADB of the bot (never MuMu's own) and start it again.
-- Launch instances (Settings &gt; Emulator): pick which MuMu instances to start, and the bot starts them and opens the game on each one. It first checks every instance's settings and says, in plain words, what doesn't match what the bot needs (1280×720 landscape, DPI 240, ADB reachable, the game installed) and how to fix it. Fix settings sets the resolution and DPI of a stopped instance for you; MuMu applies them when the instance starts. It doesn't start the bot: press Start when the games are open.
-- Start now starts MuMu for you. Press Start on an instance, account or character (or let the scheduled start run) and, if its MuMu instance is stopped, the bot starts it, fixes its display settings first when they are wrong, opens the game, logs in and runs the tasks. A running instance whose game is closed gets the game opened. Several instances start together; each begins as soon as its own game is open. Accounts set to Auto still use instances that are already running.
-- After the bot opens the game, it waits for the game to finish starting before it presses Back. Before, a Back press during the start-up screen sent the game behind Android's home screen and the run got stuck there. If the game ever ends up behind the home screen, the bot now brings it back to the front.
-- Deep Scan All Logins (Accounts &gt; Discover) now opens a window where you tick the instances to scan. Press Scan and every ticked instance scans at the same time; stopped instances are started first (MuMu, then the game). When the last one finishes, one message lists each instance's result and any login that was skipped or failed. A login open on another instance is still skipped, never logged into: scan again to catch it. The one-instance Deep Scan on the instance page also starts a stopped instance.
-- Saving accounts no longer crashes a run when another program (antivirus, Windows Search) holds the file for a moment: the bot tries again for up to 2 seconds.
+### What's new in 0.1.7
+- MuMuPlayer ads (for example "10,000 draws … Download") drawn over the game are now closed by the bot. Before, the ad caught every tap and the bot kept tapping the news window behind it without getting anywhere.
+- Account switching: when the game answered a login with "Account verification failed", the bot could take the next account's login for the account it was leaving and merge the two (all characters under one account, the other account gone from the queue). It no longer does, and accounts with different UIDs are never merged. If an account vanished and its characters show under another one, run Detect All and then Deep Scan on that emulator to register it again and move its characters back.
+- Start no longer loses an emulator when MuMu itself was closed: the call that opened MuMu waited until it timed out and that emulator never started. An emulator still stopped 30 seconds after the launch also gets the launch again.
+- Guild Dailies: when a guild quest opens the Supply Shop for an item (an arrow or bullet for 5-30 coins), the bot now buys it and the round goes on. Before, the round stopped there on every account. It buys only the item the quest selected, only when it costs the bronze coin, at most 1,000 in total and once per item; anything else is left for you, as before.
+- "… registration has started! Go to the event page?" popups are answered with Cancel. Before, the bot could tap Confirm and leave the Quest Board for the event page, stalling the commission batch.
+- When an emulator closes during a run (it drops off ADB), the bot starts it again in MuMu, up to twice per run, and carries on with the account it was playing and the rest of the queue. Before, that instance stopped and its remaining accounts were not run.
+- Free Shop Meals waits longer for the Inventory to open when the game is slow to load it.
+- Quest Board: when a commission batch is already running (the game then ignores Go), the bot finds it in the quest tracker more reliably and watches it instead of failing.
+- MuMu started by the bot no longer keeps the bot's folder busy. Before, while those emulators ran, an update could not replace the app's files.
+- Guild Dailies reads one-digit prices on the Buy button (a 1-coin Bullet, a 3-coin Steel Arrow). Before, it could not read them and left those items unbought.
+- An emulator that closes after its accounts are all done (while the bot is only idling) no longer shows an ADB error: the bot notes it and that instance finishes normally.
+- Create Accounts (Settings &gt; Account creation &gt; Create Accounts…): the bot registers new game accounts on the emulators you tick and makes their characters on the server you set (for example Skoll under Morroc). It stops when each character first appears in the game. At most 3 new accounts per emulator per day, with a few minutes between sign-ups. New accounts are marked Created and never run in Start Selected until you mark them ready.
+- New accounts get a generated login name and password; the password is stored encrypted for your Windows user only. Show password on the account card reveals it; Export backup saves them in a password-protected file.
+- If the game asks for a captcha, email or phone check, the bot pauses that emulator and tells you; complete it and press Resume.
+- The game keeps at most 6 saved logins per emulator, and a new account pushes the oldest one off the list. Create Accounts therefore signs up on an emulator that already keeps 6 only when every saved login there has a stored password (see Password login); otherwise it shows that emulator as Full.
+- Password login: right-click an account card &gt; Set password… to store its game password (encrypted for your Windows user). When that account's login is not saved on its emulator, the bot types the login and password on Login Options itself, so it no longer needs one of the 6 saved-login slots. Typing a login also adds it to the game's list of 6, so the bot only types (or signs up) on a full list when every saved login there has a stored password; otherwise it stops and says which login would drop off. Passwords are never logged or captured.
 
 Installed copies update themselves: the app checks [the update website](https://xxdadixx.github.io/rownw-bot/) every few hours. Every release file: [GitHub releases](https://github.com/xxdadixx/rownw-bot/releases).
 
