@@ -1,5 +1,28 @@
 [
  {
+  "version": "0.1.8",
+  "date": "2026-12-07",
+  "notes": [
+   "Look and layout fixes. Drop-down lists show a proper arrow again (it was a small white box), and numbers in number fields no longer sit on the left edge. Create Accounts is tidier: the server row has room and says \"Choose nation\u2026\", the password settings are labelled \"Length\", \"Min digits\" and \"Min symbols\", a line next to Create says why it is greyed out, and the window fits its contents and scrolls on small screens. The main window and every dialog now fit small or highly scaled screens (for example 1280x720 at 150 %), and the Settings emulator buttons wrap instead of being cut off.",
+   "Cat Cargo and Time Corridor are switched off for now while they are being reworked. Their switches on Settings (and in a character's own settings) are greyed out and marked \"under development\", and a run skips them even if they were on before. Your saved choice is kept for when they come back.",
+   "Updating now shows a loading screen in the middle of the window: a cute Poring hops round a little stage while the update downloads and installs. The screen shows the version you are moving to and when it came out, whether it is a small patch or the full package and its size, how much is downloaded, the download speed, about how long is left, and the first few lines of what's new. Cancel stops the download."
+  ],
+  "page": "https://xxdadixx.github.io/rownw-bot/#v0.1.8",
+  "full": {
+   "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.8/ROW_Bot_v0.1.8.zip",
+   "sha256": "a6c8abeaa398af8db9350d2a4d7287ea537fb7db327578394989e12b726e3c8f",
+   "size": 183143245
+  },
+  "patch": {
+   "from": "0.1.7",
+   "url": "https://github.com/xxdadixx/rownw-bot/releases/download/v0.1.8/ROW_Bot_patch_0.1.7_to_0.1.8.zip",
+   "sha256": "c7f671f812ca47d250211d1f31e94aa05587e61f502af54ce93313a58c02a057",
+   "size": 10042542
+  },
+  "manifest": "https://xxdadixx.github.io/rownw-bot/releases/0.1.8/manifest.json",
+  "release": 22
+ },
+ {
   "version": "0.1.7",
   "date": "2026-12-07",
   "notes": [
